@@ -1,7 +1,7 @@
 # Bram Cohen's Layered-Ring Stateless Signatures for SHRINCS: Omitted Keygen Cost (`9.91x` on 8x Ring), `shrincs_search2.py:23` Layer-Order Bug, and Worst-Case Block Verification Density (`C/B`)
 
-- **Pathways Lead ID:** `[LEAD_ID_PLACEHOLDER]` (`case_id: signatures`, signer `bc1qlu2d87c6664yd98etlfrn0sszeyfzc7mdtesah`, handle `cool-turtle`)
-- **Pathways Lead API:** `[LEAD_URL_PLACEHOLDER]`
+- **Pathways Lead ID:** `lead_0mxeg810wab2bc63189e6fab5` (`case_id: signatures`, signer `bc1qlu2d87c6664yd98etlfrn0sszeyfzc7mdtesah`, handle `cool-turtle`, `lead_sha256: 4b990ca5c8d670bd4748aea878021841d73cebbfe852a009a3dc50f7f38ecbc2`)
+- **Pathways Lead API:** https://pathwaysbtc.com/api/leads/lead_0mxeg810wab2bc63189e6fab5
 - **Date:** 2026-12-08
 - **Reproduced commits:**
   - `bramcohen/layered-ring-hash-signatures` commit `f879f21` (`https://github.com/bramcohen/layered-ring-hash-signatures/commit/f879f21`)
