@@ -1,0 +1,59 @@
+=== 1. LIVE REPRODUCTION OF COHEN'S final_nums.py (f879f21 vs SPHINCS-Parameters@b84af7a9) ===
+RING m=1019 D=44 c=6 g=5 E=12 h=37 ht=(37, 4, 16, 2, 225): N/block 1190 first-use 145.9
+   curve {1: 145.9, 2: 129.5, 4: 123.8, 8: 117.1, 16: 108.9, 32: 98.9, 64: 86.1, 128: 67.9}
+   bits before retry 113.60  retry bits 15.40 (43,141 tries)  ring build 323,022  tree sign 1,316,732  total sign 1,682,902 = 0.986x
+   verify 1406 = 0.891x   size 3429  tree part 2544  bottom key 884  values 55
+same set with three signatures tracked:
+RING m=1019 D=44 c=6 g=5 E=12 h=37 ht=(37, 4, 16, 2, 225): N/block 1190 first-use 145.9
+   curve {1: 145.9, 2: 129.5, 4: 123.6, 8: 116.7, 16: 108.4, 32: 98.1, 64: 85.2, 128: 67.1}
+   bits before retry 113.06  retry bits 15.94 (62,676 tries)  ring build 323,022  tree sign 1,316,732  total sign 1,702,437 = 0.997x
+   verify 1406 = 0.891x   size 3429  tree part 2544  bottom key 884  values 55
+RING m=16381 D=44 c=4 g=5 E=8 h=33 ht=(33, 3, 64, 0, 985): N/block 320 first-use 132.9
+   curve {1: 132.9, 2: 130.9, 4: 128.7, 8: 126.2, 16: 123.3, 32: 119.8, 64: 115.3, 128: 109.7}
+   bits before retry 109.57  retry bits 19.43 (707,843 tries)  ring build 3,718,486  tree sign 9,008,719  total sign 13,435,055 = 7.870x
+   verify 1570 = 0.995x   size 2561  tree part 1612  bottom key 948  values 59
+BGS 1x: fts {'size': 1060, 'sg': 340435, 'sv': 358} cover bits 128.013 retry bits 14.93
+   per-bucket curve (signatures in the same bucket) {1: 157.0, 2: 137.3, 4: 125.0, 8: 112.7, 16: 99.5, 32: 85.3}
+   per-key curve (signatures under the same bottom key) {1: 158.0, 2: 139.3, 4: 128.8, 8: 118.9, 16: 108.3, 32: 96.5, 64: 83.3}
+   total size 3605 sign 1657174 0.971 verify 1335 0.846 tree part 2544
+hypertree 1x: heights [10, 9, 9, 9] values/layer 30 attempts/layer 16285
+hypertree 8x: heights [11, 11, 11] values/layer 22 attempts/layer 105127 centre 686
+BIP {'size': 5776, 'kg': 292351, 'sg': 1707229, 'sv': 1578, 'sv_worst': 2792, 'cpb': 0.2731994459833795, 'cpb_worst': 0.48337950138504154}
+
+=== 2. OMITTED KEYGEN COST (kg) & shrincs_search2.py:23 LAYER-ORDER BUG ===
+SLH-DSA-SHA2-128s baseline (SHRINCS.md:219 cap): kg = 292,351 C | sg = 2,218,200 C | sv_worst = 3,893 C
+SHRINCS draft stateless (5,777 B):               kg = 292,351 C (1.00x) | UXMSS-255 total kg = 425,982 C
+
+SHRINCS draft (5,777 B):
+  heights=[9, 9, 9, 9, 9], w=16, l=35
+  sl_root kg   = 292,351 C (1.00x draft, MEETS SHRINCS.md:219 SLH-DSA-128s cap)
+  UXMSS-255 kg = 425,982 C (1.00x draft)
+  HW wallet kg = 7.4-16.3 s/key | 20-key BIP-44 gap scan = 2.5-5.4 min
+
+BGS-CC 1x (3,605 B, as-coded top=10):
+  heights=[10, 9, 9, 9], w=16, l=30
+  sl_root kg   = 500,735 C (1.71x draft, VIOLATES SHRINCS.md:219 SLH-DSA-128s cap)
+  UXMSS-255 kg = 634,366 C (1.49x draft)
+  HW wallet kg = 12.7-27.9 s/key | 20-key BIP-44 gap scan = 4.2-9.3 min
+  FIX (reverse heights -> [9,9,9,10]): sl_root kg = 250,367 C (0.86x draft, -50.0%, 0 B / 0 sv / +1 sg)
+    Tradeoff: top-tree caching (SHRINCS.md:174) saves 250,367 C (15.1% of sign) vs 500,735 C (30.2% of sign)
+
+Ring 1x (3,429 B, as-coded top=10):
+  heights=[10, 9, 9, 9], w=16, l=30
+  sl_root kg   = 500,735 C (1.71x draft, VIOLATES SHRINCS.md:219 SLH-DSA-128s cap)
+  UXMSS-255 kg = 634,366 C (1.49x draft)
+  HW wallet kg = 12.7-27.9 s/key | 20-key BIP-44 gap scan = 4.2-9.3 min
+  FIX (reverse heights -> [9,9,9,10]): sl_root kg = 250,367 C (0.86x draft, -50.0%, 0 B / 0 sv / +1 sg)
+    Tradeoff: top-tree caching (SHRINCS.md:174) saves 250,367 C (14.7% of sign) vs 500,735 C (29.4% of sign)
+
+Ring 8x (2,561 B, all layers=11, w=64):
+  heights=[11, 11, 11], w=64, l=22
+  sl_root kg   = 2,897,919 C (9.91x draft, VIOLATES SHRINCS.md:219 SLH-DSA-128s cap)
+  UXMSS-255 kg = 3,031,550 C (7.12x draft)
+  HW wallet kg = 73.5-161.2 s/key | 20-key BIP-44 gap scan = 24.5-53.7 min
+
+=== 3. EXACT BIP-360 P2MR 1-IN 2-OUT PRICING, 0xC2 CAP, AND WORST-CASE BLOCK VERIFY DENSITY (C/B) ===
+SHRINCS draft (5,777 B)               : elem=5778 B (<=6000: True) | 6418 WU = 1605 vB |  623 tx/blk ( 9.60% P2TR) | cpb_worst=0.483 (avg 0.273) | worst-blk=1.85M C (1.00x draft)
+BGS-CC 1x (3,605 B, as-coded top=10)  : elem=3606 B (<=6000: True) | 4246 WU = 1062 vB |  942 tx/blk (14.50% P2TR) | cpb_worst=0.370 (avg 0.370) | worst-blk=1.38M C (0.75x draft)
+Ring 1x (3,429 B, as-coded top=10)    : elem=3430 B (<=6000: True) | 4070 WU = 1018 vB |  982 tx/blk (15.13% P2TR) | cpb_worst=0.410 (avg 0.410) | worst-blk=1.53M C (0.82x draft)
+Ring 8x (2,561 B, all layers=11, w=64): elem=2562 B (<=6000: True) | 3202 WU =  801 vB | 1249 tx/blk (19.23% P2TR) | cpb_worst=0.613 (avg 0.613) | worst-blk=2.23M C (1.20x draft)
